@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <title>In Loving Memory of Willy</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     :root {
-      --primary-brown: #6B4423;
-      --light-brown: #D7CCC8;
+      --primary-orange-brown: #C86B30;
+      --secondary-orange-brown: #E08B4D;
+      --light-orange-brown: #F0DCC9;
       --accent-gold: #D4AF37;
       --text-dark: #3E2723;
       --text-light: #5D4037;
       --bg-light: #FFF8F0;
+      --bg-gradient-start: #FFF8F0;
+      --bg-gradient-end: #FFECD1;
     }
 
     body {
-      background: linear-gradient(135deg, #FFF8F0 0%, #FAF0E6 100%);
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
       font-family: 'Lato', sans-serif;
       color: var(--text-dark);
       margin: 0;
@@ -25,6 +31,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Decorative background elements */
+    body::before, body::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    body::before {
+      width: 300px;
+      height: 300px;
+      background: var(--primary-orange-brown);
+      top: -100px;
+      left: -100px;
+    }
+
+    body::after {
+      width: 400px;
+      height: 400px;
+      background: var(--secondary-orange-brown);
+      bottom: -150px;
+      right: -150px;
     }
 
     .container {
@@ -32,11 +65,17 @@
       margin: 20px;
       background: rgba(255, 255, 255, 0.95);
       border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(107, 68, 35, 0.15);
+      box-shadow: 0 15px 40px rgba(200, 107, 48, 0.15);
       padding: 50px 40px;
       text-align: center;
       position: relative;
       overflow: hidden;
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .container::before {
@@ -46,14 +85,24 @@
       left: 0;
       right: 0;
       height: 5px;
-      background: linear-gradient(90deg, var(--accent-gold), var(--primary-brown));
+      background: linear-gradient(90deg, var(--accent-gold), var(--primary-orange-brown));
+    }
+
+    .container::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-orange-brown), var(--accent-gold));
     }
 
     h1 {
       font-family: 'Playfair Display', serif;
       font-size: 2.8em;
       margin-bottom: 0.3em;
-      color: var(--primary-brown);
+      color: var(--primary-orange-brown);
       letter-spacing: 1px;
       position: relative;
       display: inline-block;
@@ -97,9 +146,14 @@
 
     .paw {
       font-size: 2.5em;
-      color: var(--accent-gold);
+      color: var(--primary-orange-brown);
       animation: float 3s ease-in-out infinite;
       filter: drop-shadow(0 3px 5px rgba(0,0,0,0.1));
+      transition: color 0.3s ease;
+    }
+
+    .paw:hover {
+      color: var(--secondary-orange-brown);
     }
 
     .paw:nth-child(2) {
@@ -115,22 +169,47 @@
       50% { transform: translateY(-10px); }
     }
 
+    .memorial-image-container {
+      position: relative;
+      margin: 2em 0;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(200, 107, 48, 0.2);
+    }
+
     .memorial-image {
       max-width: 100%;
       height: 300px;
       object-fit: cover;
-      border-radius: 15px;
-      box-shadow: 0 8px 25px rgba(107, 68, 35, 0.2);
-      margin: 2em 0;
-      transition: transform 0.3s ease;
+      display: block;
+      transition: transform 0.5s ease;
     }
 
-    .memorial-image:hover {
-      transform: scale(1.02);
+    .memorial-image-container:hover .memorial-image {
+      transform: scale(1.05);
+    }
+
+    .image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(200, 107, 48, 0.7), transparent);
+      padding: 20px;
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2em;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .memorial-image-container:hover .image-overlay {
+      opacity: 1;
     }
 
     .tribute {
-      background: var(--light-brown);
+      background: var(--light-orange-brown);
       border-radius: 12px;
       padding: 20px;
       margin-top: 2em;
@@ -145,7 +224,7 @@
       top: -15px;
       left: 20px;
       font-size: 4em;
-      color: var(--accent-gold);
+      color: var(--primary-orange-brown);
       font-family: 'Playfair Display', serif;
       opacity: 0.3;
     }
@@ -168,7 +247,113 @@
       transform: translateX(-50%);
       width: 60px;
       height: 1px;
-      background: var(--accent-gold);
+      background: var(--primary-orange-brown);
+    }
+
+    .memory-cards {
+      display: flex;
+      justify-content: space-between;
+      margin: 2em 0;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .memory-card {
+      flex: 1;
+      min-width: 150px;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(200, 107, 48, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(200, 107, 48, 0.2);
+    }
+
+    .memory-card i {
+      font-size: 1.5em;
+      color: var(--primary-orange-brown);
+      margin-bottom: 10px;
+    }
+
+    .memory-card h3 {
+      font-family: 'Playfair Display', serif;
+      margin: 0 0 5px;
+      color: var(--primary-orange-brown);
+      font-size: 1.1em;
+    }
+
+    .memory-card p {
+      margin: 0;
+      font-size: 0.9em;
+      color: var(--text-light);
+    }
+
+    .rainbow-bridge {
+      margin-top: 2em;
+      padding: 15px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(240,220,201,0.8));
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rainbow-bridge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.2), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .rainbow-bridge p {
+      margin: 0;
+      font-style: italic;
+      color: var(--text-dark);
+    }
+
+    .candle-container {
+      display: flex;
+      justify-content: center;
+      margin: 2em 0;
+      gap: 20px;
+    }
+
+    .candle {
+      position: relative;
+      width: 20px;
+      height: 60px;
+      background: linear-gradient(to bottom, #FFF8F0, #F5DEB3);
+      border-radius: 3px;
+      box-shadow: 0 0 10px rgba(200, 107, 48, 0.3);
+    }
+
+    .flame {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 20px;
+      background: radial-gradient(circle at center, #FFA500, #FF6347);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: flicker 1s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.1); }
     }
 
     @media (max-width: 600px) {
@@ -186,6 +371,10 @@
       
       .memorial-image {
         height: 200px;
+      }
+
+      .memory-cards {
+        flex-direction: column;
       }
     }
   </style>
@@ -208,14 +397,53 @@
       Rest peacefully, dear friend.
     </div>
     
-    <img src="willy-in-heaven.png" alt="Willy" class="memorial-image">
+    <div class="memorial-image-container">
+      <img src="willy-in-heaven.png" alt="Willy" class="memorial-image">
+      <div class="image-overlay">
+        Forever in our hearts
+      </div>
+    </div>
+    
+    <div class="memory-cards">
+      <div class="memory-card">
+        <i class="fas fa-heart"></i>
+        <h3>Unconditional Love</h3>
+        <p>Your warm heart touched everyone you met</p>
+      </div>
+      <div class="memory-card">
+        <i class="fas fa-bone"></i>
+        <h3>Playful Spirit</h3>
+        <p>Your joyful energy brightened our days</p>
+      </div>
+      <div class="memory-card">
+        <i class="fas fa-home"></i>
+        <h3>Loyal Companion</h3>
+        <p>Always by our side, through thick and thin</p>
+      </div>
+    </div>
     
     <div class="tribute">
       Forever in our hearts, your paw prints remain in our souls.
     </div>
     
+    <div class="rainbow-bridge">
+      <p>Until we meet again, where you'll run free with your beautiful orange-brown fur shining in the sun.</p>
+    </div>
+    
+    <div class="candle-container">
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+    
     <div class="footer">
-      Created with love • September 2025
+      Created with love • 24 September 2025
     </div>
   </div>
 </body>
